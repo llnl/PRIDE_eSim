@@ -6,7 +6,7 @@ material_output_filename: material_polar.csv
 x_res: 48
 y_res: 48
 z_res: 24
-smoothing_level: 1.0
+smoothing_level: 0.18
 mesh_output_filename: engineering_mesh.npz
 radial_res: 24
 angular_res: 48

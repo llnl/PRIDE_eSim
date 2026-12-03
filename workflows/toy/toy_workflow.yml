@@ -28,7 +28,7 @@ inputs:
     default: 24
   smoothing_level:
     type: float
-    default: 1.0
+    default: 0.18
   mesh_output_filename:
     type: string
     default: engineering_mesh.npz
