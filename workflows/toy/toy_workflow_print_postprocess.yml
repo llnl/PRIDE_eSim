@@ -1,0 +1,16 @@
+steps:
+  generate_amounts:
+    run: pride-esim-diw-post
+    in:
+      input_csv: printed_file
+      points: number_of_points
+      output: material_output_filename
+    out: [output_file]
+    types:
+      input_csv: File
+      points: int
+      output: string
+      output_file: File
+    outputBindings:
+      output_file:
+        glob: $(inputs.output)

@@ -1,0 +1,22 @@
+steps:
+  simulation:
+    run: pride-esim-physics
+    in:
+      polar_grid_npz: noised_npz_file
+      x_points: x_res
+      y_points: y_res
+      z_points: z_res
+      smoothing: smoothing_level
+      output: physics_output_filename
+    out: [output_file]
+    types:
+      polar_grid_npz: File
+      x_points: int
+      y_points: int
+      z_points: int
+      smoothing: float
+      output: string
+      output_file: File
+    outputBindings:
+      output_file:
+        glob: $(inputs.output)

@@ -1,0 +1,18 @@
+steps:
+  print:
+    run: pride-esim-diw
+    in:
+      part_number: part_number
+      logo: logo_to_print
+      samples: number_of_points
+      output: printed_output_filename
+    out: [output_file]
+    types:
+      part_number: string
+      logo: string
+      samples: int
+      output: string
+      output_file: File
+    outputBindings:
+      output_file:
+        glob: $(inputs.output)

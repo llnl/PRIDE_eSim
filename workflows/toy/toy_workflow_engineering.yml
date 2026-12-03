@@ -1,0 +1,41 @@
+inputs:
+  material_polar_file:
+    type: File
+  x_res:
+    type: int
+    default: 48
+  y_res:
+    type: int
+    default: 48
+  z_res:
+    type: int
+    default: 24
+  smoothing_level:
+    type: float
+    default: 1.0
+  mesh_output_filename:
+    type: string
+    default: engineering_mesh.npz
+
+steps:
+  smoothing:
+    run: pride-esim-engineering
+    in:
+      polar_csv: material_polar_file
+      nx: x_res
+      ny: y_res
+      nz: z_res
+      level: smoothing_level
+      output: mesh_output_filename
+    out: [output_file]
+    types:
+      polar_csv: File
+      nx: int
+      ny: int
+      nz: int
+      level: float
+      output: string
+      output_file: File
+    outputBindings:
+      output_file:
+        glob: $(inputs.output)

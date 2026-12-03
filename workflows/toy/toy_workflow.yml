@@ -1,0 +1,73 @@
+inputs:
+  # Manufacturing defaults
+  part_number:
+    type: string
+    default: TOY-CWL-POC-001
+  logo_to_print:
+    type: string
+    default: LLNL
+  number_of_points:
+    type: int
+    default: 1000
+  printed_output_filename:
+    type: string
+    default: printed_path.csv
+  material_output_filename:
+    type: string
+    default: material_polar.csv
+
+  # Engineering defaults
+  x_res:
+    type: int
+    default: 48
+  y_res:
+    type: int
+    default: 48
+  z_res:
+    type: int
+    default: 24
+  smoothing_level:
+    type: float
+    default: 1.0
+  mesh_output_filename:
+    type: string
+    default: engineering_mesh.npz
+
+  # Physics defaults
+  radial_res:
+    type: int
+    default: 24
+  angular_res:
+    type: int
+    default: 48
+  vertical_res:
+    type: int
+    default: 24
+  support_rad:
+    type: float
+    default: 0.18
+  noise_level:
+    type: float
+    default: 0.02
+  random_seed:
+    type: int
+    default: 7
+  polar_grid_output_filename:
+    type: string
+    default: physics_polar_grid.npz
+  physics_output_filename:
+    type: string
+    default: physics_results.h5
+
+steps:
+  manufacturing:
+    run: toy_workflow_manufacturing.yml
+  engineering:
+    run: toy_workflow_engineering.yml
+    in:
+      material_polar_file: manufacturing/output_file
+  physics:
+    run: toy_workflow_physics.yml
+    in:
+      smooth_npz_file: engineering/output_file
+

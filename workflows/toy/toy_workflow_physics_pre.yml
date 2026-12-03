@@ -1,0 +1,26 @@
+steps:
+  physics_pre:
+    run: pride-esim-physics-pre
+    in:
+      input_npz: smooth_npz_file
+      radial: radial_res
+      angular: angular_res
+      vertical: vertical_res
+      support_radius: support_rad
+      noise: noise_level
+      seed: random_seed
+      output: polar_grid_output_filename
+    out: [output_file]
+    types:
+      seed: int
+      input_npz: File
+      radial: int
+      angular: int
+      vertical: int
+      support_radius: float
+      noise: float
+      output: string
+      output_file: File
+    outputBindings:
+      output_file:
+        glob: $(inputs.output)

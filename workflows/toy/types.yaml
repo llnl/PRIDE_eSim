@@ -1,0 +1,153 @@
+types:
+  string: string
+  int: int
+  float: float
+  string_list:
+    type: array
+    items: string
+  any: Any
+  optional_any: Any?
+  TypedFile:
+    type: record
+    fields:
+    - name: file
+      type: File
+    - name: extension
+      type:
+      - 'null'
+      - string
+      default: null
+    - name: size
+      type:
+      - 'null'
+      - int
+      default: null
+    - name: author
+      type:
+      - 'null'
+      - string
+      default: null
+    - name: description
+      type:
+      - 'null'
+      - string
+      default: null
+    - name: group
+      type:
+      - 'null'
+      - string
+      default: null
+  TypedFile_or_string:
+  - TypedFile
+  - string
+  nullable_TypedFile_or_string:
+  - 'null'
+  - TypedFile
+  - string
+  nullable_any:
+  - 'null'
+  - Any
+  nullable_TypedFile:
+  - 'null'
+  - TypedFile
+  File_or_string:
+  - File
+  - string
+  nullable_File_or_string:
+  - 'null'
+  - File
+  - string
+  nullable_File:
+  - 'null'
+  - File
+  File_list:
+    type: array
+    items: File
+  File_or_string_list:
+    type: array
+    items:
+    - File
+    - string
+  # Extension aliases document the expected format; each resolves to CWL File.
+  SiloFile: File
+  SiloFile_or_string:
+  - SiloFile
+  - string
+  nullable_SiloFile_or_string:
+  - 'null'
+  - SiloFile
+  - string
+  SiloFile_list:
+    type: array
+    items: SiloFile
+  SiloFile_or_string_list:
+    type: array
+    items:
+    - SiloFile
+    - string
+  SefFile: File
+  SefFile_or_string:
+  - SefFile
+  - string
+  nullable_SefFile_or_string:
+  - 'null'
+  - SefFile
+  - string
+  UltraFile: File
+  UltraFile_or_string:
+  - UltraFile
+  - string
+  CsvFile: File
+  CsvFile_or_string:
+  - CsvFile
+  - string
+  H5File: File
+  H5File_or_string:
+  - H5File
+  - string
+  Hdf5File: File
+  Hdf5File_or_string:
+  - Hdf5File
+  - string
+  nullable_Hdf5File_or_string:
+  - 'null'
+  - Hdf5File
+  - string
+  JsonFile: File
+  JsonFile_or_string:
+  - JsonFile
+  - string
+  nullable_JsonFile_or_string:
+  - 'null'
+  - JsonFile
+  - string
+  nullable_JsonFile:
+  - 'null'
+  - JsonFile
+  # The mesh extension is marked tentative in the workflow metadata.
+  PmeshFile: File
+  PmeshFile_or_string:
+  - PmeshFile
+  - string
+  AcisFile: File
+  ExoFile: File
+  TxtFile: File
+  MiliFile: File
+  CsvOrTxtFile: File
+  PngFile: File
+  JpgFile: File
+  HtmlFile: File
+  PlotFile: File
+  PdfFile: File
+  ReportFile: File
+  DatFile: File
+  TiffFile: File
+  PgmFile: File
+  TypedFile_list:
+    type: array
+    items: TypedFile
+  TypedFile_or_string_list:
+    type: array
+    items:
+    - TypedFile
+    - string

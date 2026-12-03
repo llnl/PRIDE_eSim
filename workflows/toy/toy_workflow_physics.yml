@@ -1,0 +1,7 @@
+steps:
+  preprocess:
+    run: toy_workflow_physics_pre.yml
+  simulation:
+    run: toy_workflow_physics_simulation.yml
+    in:
+      noised_npz_file: preprocess/output_file

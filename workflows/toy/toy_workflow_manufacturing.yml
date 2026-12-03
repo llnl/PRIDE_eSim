@@ -1,0 +1,7 @@
+steps:
+  print:
+    run: toy_workflow_print.yml
+  print_post:
+    run: toy_workflow_print_postprocess.yml
+    in:
+      printed_file: print/output_file
